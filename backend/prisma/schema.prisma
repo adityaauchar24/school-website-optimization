@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+  // For production, switch to:
+  // provider = "postgresql"
+  // url      = env("DATABASE_URL")
+}
+
+model Enquiry {
+  id             String   @id @default(cuid())
+  parentName     String
+  email          String
+  phoneHash      String   // phone stored hashed for privacy
+  phoneLast4     String   // last 4 digits for admin reference only
+  studentName    String
+  classApplying  String
+  message        String?
+  status         String   @default("NEW") // NEW | CONTACTED | CLOSED
+  ipHash         String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  confirmed     Boolean  @default(false)
+  token         String   @unique
+  ipHash        String?
+  createdAt     DateTime @default(now())
+}
