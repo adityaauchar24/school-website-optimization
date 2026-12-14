@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Home, Search, Compass } from 'lucide-react';
+import { ArrowLeft, Home, Compass } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function NotFound() {
@@ -11,12 +11,9 @@ export default function NotFound() {
         canonicalPath="/404"
         robots={['noindex', 'nofollow']}
       />
-      
+
       <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-brand-navy px-4 py-20 text-center">
-        
-        {/* Background Decorative Elements */}
         <div className="absolute inset-0" aria-hidden="true">
-          {/* Faint grid pattern */}
           <div
             className="absolute inset-0 opacity-[0.05]"
             style={{
@@ -25,14 +22,11 @@ export default function NotFound() {
               backgroundSize: '48px 48px',
             }}
           />
-          {/* Ambient glow orbs */}
           <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-brand-gold/10 blur-3xl" />
           <div className="absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-brand-sage/15 blur-3xl" />
         </div>
 
         <div className="relative z-10 w-full max-w-2xl animate-fade-in-up">
-          
-          {/* Animated 404 */}
           <div className="relative mx-auto mb-8 flex justify-center">
             <span className="font-serif text-[120px] font-bold leading-none tracking-tighter text-white/5 sm:text-[180px]">
               404
@@ -44,7 +38,6 @@ export default function NotFound() {
             </div>
           </div>
 
-          {/* Text Content */}
           <h1 className="font-serif text-3xl font-bold text-white sm:text-4xl">
             Lost in the halls?
           </h1>
@@ -52,7 +45,6 @@ export default function NotFound() {
             The page you're looking for doesn't exist, was removed, or is temporarily unavailable. Let's get you back on track.
           </p>
 
-          {/* Buttons */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/"
@@ -71,7 +63,6 @@ export default function NotFound() {
             </button>
           </div>
 
-          {/* Helpful Links */}
           <div className="mt-16 border-t border-white/10 pt-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
               Popular Destinations
@@ -86,7 +77,6 @@ export default function NotFound() {
               <Link to="/faq" className="hover:text-brand-gold hover:underline">FAQ</Link>
             </div>
           </div>
-
         </div>
       </div>
     </>

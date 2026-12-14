@@ -2,7 +2,7 @@ import SEO from '../components/SEO';
 import PageHero from '../components/PageHero';
 import SectionTitle from '../components/SectionTitle';
 import Gallery from '../components/Gallery';
-import { ShieldAlert, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 
 export default function GalleryPage() {
   return (
@@ -13,7 +13,7 @@ export default function GalleryPage() {
         canonicalPath="/gallery"
         ogImage="/images/pexels-mohammad-rashid-raza-439663678-37145891.jpg"
       />
-      
+
       <PageHero
         eyebrow="Visual Tour"
         title="Campus Gallery"
@@ -25,8 +25,6 @@ export default function GalleryPage() {
 
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
-          {/* Intro Section */}
           <div className="mx-auto max-w-3xl text-center mb-16 animate-fade-in-up">
             <SectionTitle
               eyebrow="Explore the Grounds"
@@ -36,17 +34,13 @@ export default function GalleryPage() {
             />
           </div>
 
-          {/* Gallery Container */}
           <div className="relative rounded-3xl border border-gray-200 bg-white p-4 shadow-xl sm:p-6 animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            {/* Decorative background element */}
             <div className="absolute -inset-4 rounded-3xl bg-brand-gold/5 blur-2xl" aria-hidden="true" />
-            
             <div className="relative overflow-hidden rounded-2xl bg-gray-50">
               <Gallery />
             </div>
           </div>
 
-          {/* Warning / Disclaimer */}
           <div className="mt-12 rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8 animate-fade-in-up" style={{ animationDelay: '400ms' }}>
             <div className="flex items-start gap-4">
               <ShieldAlert size={24} className="mt-0.5 shrink-0 text-amber-600" aria-hidden="true" />
@@ -58,7 +52,6 @@ export default function GalleryPage() {
               </div>
             </div>
           </div>
-
         </div>
       </section>
     </>
