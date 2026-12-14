@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import { prisma } from '../lib/prisma.js';
+import mongoose from 'mongoose';
 
 const router = Router();
 
 router.get('/', async (_req, res) => {
-  try {
-    await prisma.$queryRaw`SELECT 1`;
+  const state = mongoose.connection.readyState;
+  if (state === 1) {
     res.json({ status: 'ok', db: 'up', time: new Date().toISOString() });
-  } catch {
-    res.status(503).json({ status: 'degraded', db: 'down' });
+  } else {
+    res.status(503).json({ status: 'degraded', db: 'down', state });
   }
 });
 

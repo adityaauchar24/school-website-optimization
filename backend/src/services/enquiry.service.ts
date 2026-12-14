@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
-import { prisma } from '../lib/prisma.js';
+import { Enquiry } from '../models/Enquiry.js';
 import { env } from '../config/env.js';
 import type { EnquiryInput } from '../schemas/enquiry.schema.js';
 
@@ -16,25 +16,17 @@ export async function createEnquiry(
   const phoneHash = await bcrypt.hash(input.phone, env.HASH_SALT_ROUNDS);
   const phoneLast4 = input.phone.replace(/\D/g, '').slice(-4);
 
-  return prisma.enquiry.create({
-    data: {
-      parentName: input.parentName,
-      email: input.email,
-      phoneHash,
-      phoneLast4,
-      studentName: input.studentName,
-      classApplying: input.classApplying,
-      message: input.message || null,
-      ipHash: hashIp(meta.ip),
-      userAgent: meta.userAgent?.slice(0, 300),
-    },
-    select: { id: true, createdAt: true },
+  const doc = await Enquiry.create({
+    parentName: input.parentName,
+    email: input.email,
+    phoneHash,
+    phoneLast4,
+    studentName: input.studentName,
+    classApplying: input.classApplying,
+    message: input.message || null,
+    ipHash: hashIp(meta.ip),
+    userAgent: meta.userAgent?.slice(0, 300),
   });
-}
 
-export async function countRecentEnquiriesByIp(ipHash: string, minutes = 60) {
-  const since = new Date(Date.now() - minutes * 60 * 1000);
-  return prisma.enquiry.count({
-    where: { ipHash, createdAt: { gte: since } },
-  });
+  return { id: doc._id.toString(), createdAt: doc.createdAt };
 }
