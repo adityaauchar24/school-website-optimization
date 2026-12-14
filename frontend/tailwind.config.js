@@ -103,6 +103,14 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(24px) scale(0.98)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
+        'mascot-bob': {
+          '0%, 100%': { transform: 'translateY(0) rotate(-3deg)' },
+          '50%': { transform: 'translateY(-4px) rotate(3deg)' },
+        },
+        'bubble-pop': {
+          '0%': { opacity: '0', transform: 'scale(0.9) translateY(8px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
       },
       animation: {
         'fade-in-up': 'fade-in-up 500ms ease-out both',
@@ -125,18 +133,10 @@ export default {
         'shine-bar': 'shine-bar 1400ms ease-out',
         'title-stagger': 'title-stagger 600ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'slide-up-fade': 'slide-up-fade 700ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'mascot-bob': 'mascot-bob 600ms ease-in-out infinite',
+        'bubble-pop': 'bubble-pop 300ms ease-out both',
       },
     },
   },
-  plugins: [
-    function ({ addUtilities }) {
-      addUtilities({
-        '.divider-soft': {
-          width: '1px',
-          height: '1.75rem',
-          backgroundColor: 'rgb(229 231 235 / 0.9)',
-        },
-      });
-    },
-  ],
+  plugins: [],
 };

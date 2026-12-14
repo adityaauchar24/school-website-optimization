@@ -1,4 +1,16 @@
-import { GraduationCap, Trees, BookOpenCheck, Layers, Users, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  GraduationCap,
+  Trees,
+  BookOpenCheck,
+  Layers,
+  Users,
+  Star,
+  MapPin,
+  ArrowRight,
+  type LucideIcon,
+} from 'lucide-react';
 
 interface StatCard {
   value: string;
@@ -52,41 +64,148 @@ const cards: StatCard[] = [
   },
 ];
 
-export default function StatsBar() {
+function Rating({ value }: { value: number }) {
   return (
-    <section aria-label="Key facts at a glance" className="bg-white py-16 sm:py-24">
-      <div className="mx-auto max-w-[1600px] px-2 sm:px-4">
+    <div className="flex items-center gap-1" aria-label={`${value} out of 5`}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star
+          key={i}
+          size={14}
+          aria-hidden="true"
+          className={i < value ? 'fill-brand-gold text-brand-gold' : 'text-gray-300'}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default function StatsBar() {
+  const [active, setActive] = useState<number>(0);
+
+  return (
+    <section
+      aria-label="Key facts at a glance"
+      className="relative bg-white py-16 sm:py-24"
+    >
+      <div className="relative mx-auto max-w-[1600px] px-2 sm:px-4">
+        {/* Header row */}
+        <div className="mb-10 flex items-end justify-between gap-4 px-2 sm:px-4">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-brand-gold/30 bg-white/70 px-3 py-1 text-2xs font-semibold uppercase tracking-[0.2em] text-brand-gold backdrop-blur-sm">
+              <span className="h-1 w-1 rounded-full bg-brand-gold" />
+              At a glance
+            </p>
+            <h2 className="font-serif text-2xl font-semibold text-brand-navy sm:text-3xl">
+              Four facts, one campus
+            </h2>
+          </div>
+          <Link
+            to="/about"
+            className="hidden text-sm font-semibold text-brand-navy underline-offset-4 hover:underline sm:inline-block"
+          >
+            Learn more <ArrowRight size={12} className="inline" aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* 5 big cards */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-2">
-          {cards.map((card) => {
+          {cards.map((card, i) => {
             const Icon = card.icon;
+            const isActive = active === i;
+
             return (
-              <a
+              <div
                 key={card.label}
-                href={card.href}
-                className="group relative flex flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand-gold/40 hover:shadow-xl sm:p-8"
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className={`group relative flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-300 ${
+                  isActive
+                    ? 'z-10 -translate-y-2 border-brand-gold shadow-2xl ring-4 ring-brand-gold/20'
+                    : 'border-gray-200 hover:-translate-y-1 hover:border-gray-300 hover:shadow-lg'
+                }`}
               >
-                <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-navy/5 text-brand-navy transition-colors duration-300 group-hover:bg-brand-navy group-hover:text-brand-gold">
-                  <Icon size={32} aria-hidden="true" />
+                {/* Icon band */}
+                <div className="relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br from-brand-navy via-brand-navy to-brand-navy-light">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(201,154,46,0.25),transparent_65%)]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-[0.06]"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
+                      backgroundSize: '40px 40px',
+                    }}
+                  />
+                  <span
+                    className={`relative flex h-24 w-24 items-center justify-center rounded-3xl transition-all duration-500 ${
+                      isActive
+                        ? 'scale-110 bg-brand-gold text-brand-navy shadow-xl shadow-brand-gold/50'
+                        : 'bg-white/10 text-brand-gold-light group-hover:scale-105'
+                    }`}
+                  >
+                    <Icon size={44} aria-hidden="true" />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 ${
+                      isActive ? 'animate-shine-bar opacity-100' : ''
+                    }`}
+                  />
                 </div>
-                <span className="font-serif text-4xl font-bold leading-none text-brand-navy sm:text-5xl">
-                  {card.value}
-                </span>
-                <span className="mt-4 text-lg font-bold text-brand-navy">
-                  {card.label}
-                </span>
-                <span className="mt-1 text-sm text-gray-500">
-                  {card.subLabel}
-                </span>
-                <span className="mt-3 text-base font-semibold text-brand-navy">
-                  {card.detail}
-                </span>
-                <span className="mt-auto pt-6 text-sm font-bold text-brand-gold transition-colors group-hover:text-brand-navy">
-                  View more
-                </span>
-              </a>
+
+                {/* Body */}
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <p className="font-serif text-4xl font-bold leading-none text-brand-navy sm:text-5xl">
+                    {card.value}
+                  </p>
+
+                  <div className="mt-4">
+                    <Rating value={5} />
+                  </div>
+
+                  <h3 className="mt-3 text-lg font-bold text-brand-navy">
+                    {card.label}
+                  </h3>
+
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-gray-500">
+                    <MapPin size={14} aria-hidden="true" />
+                    {card.subLabel}
+                  </p>
+
+                  <p className="mt-1.5 text-base font-semibold text-brand-navy">
+                    {card.detail}
+                  </p>
+
+                  <div className="mt-auto pt-8">
+                    {card.href ? (
+                      <Link
+                        to={card.href}
+                        className={`inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 px-6 py-3 text-sm font-bold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 ${
+                          isActive
+                            ? 'border-brand-gold bg-brand-gold text-white hover:bg-brand-gold-dark'
+                            : 'border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-white'
+                        }`}
+                      >
+                        View more
+                      </Link>
+                    ) : (
+                      <span className="inline-flex w-full items-center justify-center rounded-xl border-2 border-gray-200 px-6 py-3 text-sm font-bold text-gray-400">
+                        View more
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
+
+        <p className="mt-10 px-2 text-center text-xs text-gray-500 sm:px-4 sm:text-left">
+          Demonstration facts · verify with the school before relying on them.
+        </p>
       </div>
     </section>
   );

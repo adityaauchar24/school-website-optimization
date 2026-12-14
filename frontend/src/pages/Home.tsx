@@ -1,19 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, ShieldAlert, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldAlert, Sparkles } from 'lucide-react';
 import SEO from '../components/SEO';
 import Hero from '../components/Hero';
 import SectionTitle from '../components/SectionTitle';
 import FeatureCard from '../components/FeatureCard';
 import StatsBar from '../components/StatsBar';
 import Testimonials from '../components/Testimonials';
+import AboutIntro from '../components/AboutIntro';
 import { features, schoolInfo } from '../data/siteData';
-
-const highlights = [
-  'CBSE and Cambridge International pathways',
-  'Approximately 40-acre residential campus in Dehradun',
-  'Admissions from Grade IV to XII',
-  'Boarding houses with structured pastoral care',
-];
 
 export default function Home() {
   return (
@@ -34,79 +28,7 @@ export default function Home() {
 
       <StatsBar />
 
-      {/* About This Demo Section */}
-      <section className="relative overflow-hidden bg-white py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            
-            {/* Left: Content */}
-            <div className="animate-fade-in-up">
-              <SectionTitle
-                eyebrow="About This Demo"
-                title="Built for Performance, SEO and Accessibility"
-                description="Every page is implemented with semantic HTML, lazy-loaded routes, responsive layouts and accessible components. The design is inspired by a premium boarding school website but uses only publicly available facts and clearly labelled placeholders."
-                align="left"
-              />
-              
-              <ul className="mt-8 space-y-4">
-                {highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-sage/10">
-                      <CheckCircle2 size={14} className="text-brand-sage" aria-hidden="true" />
-                    </span>
-                    <span className="text-[15px] font-medium text-gray-700">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              
-              <div className="mt-10">
-                <Link
-                  to="/about"
-                  className="group inline-flex items-center gap-2 rounded-full bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-brand-navy-light hover:shadow-lg"
-                >
-                  Learn more about this project
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right: Bento Image */}
-            <div className="relative animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-              {/* Decorative background element */}
-              <div className="absolute -inset-4 rounded-3xl bg-brand-gold/10 blur-2xl" aria-hidden="true" />
-              
-              <div className="relative grid gap-4 sm:grid-cols-2">
-                <div className="overflow-hidden rounded-3xl border border-gray-200 bg-gray-100 sm:col-span-2 sm:h-64">
-                  <img
-                    src="/images/pexels-mohammad-rashid-raza-439663678-37145891.jpg"
-                    alt="Placeholder image representing campus architecture"
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <div className="hidden overflow-hidden rounded-3xl border border-gray-200 bg-gray-100 sm:block sm:h-40">
-                  <img
-                    src="/images/photo-1726390424945-6c4a40aa8ec6.avif"
-                    alt="Placeholder library"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <div className="hidden overflow-hidden rounded-3xl border border-gray-200 bg-gray-100 sm:block sm:h-40">
-                  <img
-                    src="/images/photo-1745778000988-5f9d9e94f88a.avif"
-                    alt="Placeholder sports"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <AboutIntro />
 
       {/* Features Section */}
       <section className="bg-brand-cream py-20 sm:py-28">
@@ -137,7 +59,6 @@ export default function Home() {
 
       {/* Bottom CTA Section */}
       <section className="relative overflow-hidden bg-brand-navy py-20 sm:py-24">
-        {/* Background Image with Overlay */}
         <div className="absolute inset-0">
           <img
             src="/images/photo-1727926498576-d2dd095aa117.avif"
@@ -149,7 +70,7 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 animate-fade-in-up">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-gold backdrop-blur-sm mb-6">
+          <span className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-brand-gold backdrop-blur-sm">
             <Sparkles size={12} aria-hidden="true" />
             Ready to explore?
           </span>

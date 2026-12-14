@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ChevronDown,
   Search,
-  Sparkles,
   Command as CommandIcon,
   Info,
   GraduationCap,
@@ -65,9 +64,6 @@ const navGroups: NavGroup[] = [
 ];
 
 const flatNav = navGroups.flatMap((g) => g.items);
-const ANNOUNCEMENT_KEY = 'eg-announcement-dismissed-v1';
-
-/* ---------------- Command palette ---------------- */
 
 function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [query, setQuery] = useState('');
@@ -187,35 +183,14 @@ function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void 
   );
 }
 
-/* ---------------- Main navbar ---------------- */
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [announcementVisible, setAnnouncementVisible] = useState(false);
   const location = useLocation();
   const groupTimer = useRef<number | null>(null);
-
-  useEffect(() => {
-    try {
-      const dismissed = localStorage.getItem(ANNOUNCEMENT_KEY) === '1';
-      setAnnouncementVisible(!dismissed);
-    } catch {
-      setAnnouncementVisible(true);
-    }
-  }, []);
-
-  const dismissAnnouncement = useCallback(() => {
-    setAnnouncementVisible(false);
-    try {
-      localStorage.setItem(ANNOUNCEMENT_KEY, '1');
-    } catch {
-      /* no-op */
-    }
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -291,56 +266,16 @@ export default function Navbar() {
         Skip to content
       </a>
 
-      {/* Announcement strip — same insets so its content aligns with header */}
-      {announcementVisible && (
-        <div className="relative z-50 bg-gradient-to-r from-brand-navy via-brand-navy-light to-brand-navy text-white animate-nav-slide">
-          <div className="mx-auto flex max-w-none items-center justify-between gap-3 px-6 py-1.5 sm:px-8 lg:pl-[18rem] lg:pr-12 xl:pr-[12rem]">
-            <p className="group flex items-center gap-2 text-xs sm:text-sm">
-              <Sparkles size={13} className="text-brand-gold animate-pulse-soft" aria-hidden="true" />
-              <span className="text-white/90">
-                Admissions open for Grade IV–XII ·{' '}
-                <Link
-                  to="/admissions"
-                  className="inline-flex items-center gap-0.5 font-semibold text-brand-gold underline-offset-2 hover:underline"
-                >
-                  Learn more
-                  <ArrowRight
-                    size={11}
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
-              </span>
-            </p>
-            <button
-              type="button"
-              onClick={dismissAnnouncement}
-              aria-label="Dismiss announcement"
-              className="rounded p-1 text-white/60 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
-            >
-              <X size={13} />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/*
-        Main header.
-        lg (1024px+): 18rem (288px ≈ 3 inches) left inset, 3rem (48px) right inset
-        xl (1280px+): left stays 288px, right grows to 12rem (192px ≈ 2 inches)
-        Below lg: 24–32px padding on both sides
-      */}
       <header
         className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-all duration-300 ${
           scrolled ? 'border-brand-navy/10 shadow-md' : 'border-brand-navy/5 shadow-sm'
         }`}
       >
         <div
-          className={`mx-auto flex max-w-none items-center justify-between px-6 py-3.5 transition-all duration-300 sm:px-8 sm:py-4 lg:pl-[14rem] lg:pr-12 xl:pr-[12rem] ${
+          className={`mx-auto flex max-w-none items-center justify-between px-6 py-3.5 transition-all duration-300 sm:px-8 sm:py-4 lg:pl-[18rem] lg:pr-12 xl:pr-[12rem] ${
             scrolled ? 'lg:py-2.5' : ''
           }`}
         >
-          {/* ==================== LOGO ==================== */}
           <Link
             to="/"
             className="group flex shrink-0 items-center gap-3 focus:outline-none focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-4"
@@ -395,12 +330,8 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* ==================== RIGHT SIDE: nav + actions ==================== */}
           <div className="flex items-center gap-6">
-            <nav
-              className="hidden items-center gap-0.5 xl:flex"
-              aria-label="Main navigation"
-            >
+            <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
               <NavLink
                 to="/"
                 end
@@ -412,9 +343,7 @@ export default function Navbar() {
                     <span
                       aria-hidden="true"
                       className={`mt-1 h-[2px] w-full rounded-full bg-brand-gold transition-all duration-300 ${
-                        isActive
-                          ? 'scale-x-100 opacity-100'
-                          : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-40'
+                        isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-40'
                       }`}
                     />
                   </span>
@@ -424,7 +353,6 @@ export default function Navbar() {
               {navGroups.map((group) => {
                 const isOpen = openGroup === group.label;
                 const groupActive = group.items.some((i) => i.to === location.pathname);
-
                 return (
                   <div
                     key={group.label}
@@ -447,18 +375,14 @@ export default function Navbar() {
                         <span
                           aria-hidden="true"
                           className={`mt-1 h-[2px] w-full rounded-full bg-brand-gold transition-all duration-300 ${
-                            groupActive
-                              ? 'scale-x-100 opacity-100'
-                              : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-40'
+                            groupActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-40'
                           }`}
                         />
                       </span>
                       <ChevronDown
                         size={13}
                         aria-hidden="true"
-                        className={`ml-0.5 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`ml-0.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
                       />
                     </button>
 
@@ -509,10 +433,7 @@ export default function Navbar() {
               })}
             </nav>
 
-            <span
-              aria-hidden="true"
-              className="hidden h-7 w-px bg-gray-200 xl:block"
-            />
+            <span aria-hidden="true" className="hidden h-7 w-px bg-gray-200 xl:block" />
 
             <div className="flex items-center gap-2">
               <button
@@ -563,7 +484,6 @@ export default function Navbar() {
         />
       </header>
 
-      {/* Mobile menu */}
       {open && (
         <div
           id="mobile-menu"
